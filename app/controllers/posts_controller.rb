@@ -1,4 +1,5 @@
 class PostsController < ApplicationController
+ before_action :authenticate_user!, only: [ :new, :create ]
   def new
     @post = Post.new
   end
@@ -7,7 +8,7 @@ class PostsController < ApplicationController
     @post = Post.new(post_params)
 
     if @post.save
-      redirect_to @post
+      redirect_to posts_path
     else
       render :new, status: :unprocessable_entity
     end
@@ -20,6 +21,6 @@ class PostsController < ApplicationController
   private
 
   def post_params
-    @post_params.expect(post: [ :title, :body ])
+   params.require(:post).permit(:title, :body)
   end
 end
