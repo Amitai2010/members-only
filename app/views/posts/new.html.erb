@@ -1,6 +1,7 @@
-<%= form_with do |form| %>
+<%= form_with model: @post do |form| %>
     <%= form.label :title, "title: "%>
     <%= form.text_field :title %>
-    <%= form.label :content, "content: "%>
-    <%= form.text_field :content %>
+    <%= form.label :body, "content: "%>
+    <%= form.text_field :body %>
+    <%= form.submit "submit"%>
 <% end %>

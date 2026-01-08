@@ -1,8 +1,25 @@
 .posts {
     background-color: beige;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 20px;
-    width: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px; /* Space between posts */
+    width: 100%;        /* Take up the full width of the container */
+    max-width: 600px;   /* But don't get too wide on big screens */
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+.posts h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+.posts h3 {
+    margin-top: 0;
+    color: #666;
+}
+
+.posts p {
+    color: #666;
+    line-height: 1.5;
 }
